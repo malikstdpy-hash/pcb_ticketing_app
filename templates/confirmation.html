@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Your ticket{% endblock %}
+{% block content %}
+
+<div class="full-ticket">
+  <div class="ticket-body">
+    <p class="ticket-eyebrow">Pakistan Cricket Board</p>
+    <h1>{{ match.team_home }} vs {{ match.team_away }}</h1>
+    <div class="ticket-row"><span>Venue</span><span>{{ match.venue }}</span></div>
+    <div class="ticket-row"><span>Date</span><span>{{ match.match_date }}</span></div>
+    <div class="ticket-row"><span>Stand</span><span>{{ booking.tier }}</span></div>
+    <div class="ticket-row"><span>Seat</span><span>{{ booking.seat_number }}</span></div>
+    <div class="ticket-row"><span>Holder</span><span>{{ booking.fan_name }}</span></div>
+    <div class="ticket-row"><span>Paid</span><span>Rs {{ booking.price_paid }}</span></div>
+    <p class="ticket-code">{{ booking.ticket_code }}</p>
+  </div>
+  <div class="ticket-qr">
+    <img src="data:image/png;base64,{{ qr_base64 }}" alt="Ticket QR code">
+    <span>Scan at gate</span>
+  </div>
+</div>
+
+{% endblock %}

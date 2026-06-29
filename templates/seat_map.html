@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ match.team_home }} vs {{ match.team_away }} — Seat Map{% endblock %}
+{% block content %}
+
+<div class="match-banner">
+  <h1>{{ match.team_home }} vs {{ match.team_away }}</h1>
+  <p class="venue">{{ match.venue }} • {{ match.match_date }}</p>
+</div>
+
+<div class="legend">
+  <span><span class="legend-dot" style="background: var(--pitch)"></span>Available</span>
+  <span><span class="legend-dot" style="background: var(--boundary-red)"></span>Booked</span>
+</div>
+
+{% set tier_colors = {"VIP": "#FFB13C", "Premium": "#1F7A4D", "General": "#3E6F58"} %}
+{% for tier, seats in grouped_seats.items() %}
+<section class="tier-section" style="--tier-color: {{ tier_colors.get(tier, '#1F7A4D') }}">
+  <div class="tier-header">
+    <h2>{{ tier }} Stand</h2>
+    <span class="tier-price">Rs {{ seats[0].price }} / seat</span>
+    <span class="tier-availability">{{ tier_stats[tier].total - tier_stats[tier].sold }} of {{ tier_stats[tier].total }} left</span>
+  </div>
+  <div class="seat-grid">
+    {% for seat in seats %}
+      {% if seat.status == 'booked' %}
+        <div class="seat booked" title="{{ seat.seat_number }} — booked">{{ seat.seat_number.split('-')[-1] }}</div>
+      {% else %}
+        <a class="seat" href="{{ url_for('book_seat', seat_id=seat.id) }}" title="{{ seat.seat_number }} — Rs {{ seat.price }}">{{ seat.seat_number.split('-')[-1] }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,364 @@
+:root {
+  --night: #0B1320;
+  --night-soft: #131D30;
+  --floodlight: #F5F7FA;
+  --pitch: #1F7A4D;
+  --pitch-dark: #14532D;
+  --amber: #FFB13C;
+  --boundary-red: #C8362B;
+  --seam-cream: #EDE6D6;
+  --ink: #1A1A1A;
+
+  --font-display: 'Archivo Black', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--floodlight);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid rgba(245,247,250,0.08);
+}
+.brand { display: flex; align-items: baseline; gap: 0.5rem; }
+.brand-mark {
+  font-family: var(--font-display);
+  background: var(--pitch);
+  color: var(--night);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+.brand-name { font-weight: 600; letter-spacing: 0.02em; }
+nav { display: flex; gap: 1.5rem; font-weight: 500; opacity: 0.85; }
+nav a:hover { color: var(--amber); }
+
+.flash-stack { padding: 0 2rem; margin-top: 1rem; }
+.flash {
+  background: rgba(200,54,43,0.15);
+  border: 1px solid var(--boundary-red);
+  color: var(--floodlight);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+main { padding: 0 2rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+footer.site-footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+.hero {
+  position: relative;
+  padding: 4rem 0 3rem;
+  text-align: center;
+  overflow: hidden;
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(31,122,77,0.35), transparent 70%);
+  top: -180px;
+  border-radius: 50%;
+  filter: blur(10px);
+}
+.hero::before { left: -120px; }
+.hero::after { right: -120px; background: radial-gradient(circle, rgba(255,177,60,0.18), transparent 70%); }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+.hero p {
+  opacity: 0.7;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.ticket-stub {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--seam-cream);
+  color: var(--ink);
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ticket-stub-link:hover .ticket-stub {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+}
+
+.ticket-stub .stub-main { padding: 1.25rem 1.25rem 1.25rem 1.5rem; }
+
+.ticket-stub .stub-tear {
+  width: 90px;
+  background: var(--pitch);
+  color: var(--floodlight);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  position: relative;
+  border-left: 2px dashed rgba(255,255,255,0.4);
+}
+.ticket-stub .stub-tear::before,
+.ticket-stub .stub-tear::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--night);
+  border-radius: 50%;
+  left: -9px;
+}
+.ticket-stub .stub-tear::before { top: -9px; }
+.ticket-stub .stub-tear::after { bottom: -9px; }
+
+.match-teams { font-weight: 700; font-size: 1.1rem; margin: 0 0 0.25rem; }
+.match-meta { font-size: 0.85rem; opacity: 0.75; margin: 0; }
+.match-price-label { font-size: 0.65rem; letter-spacing: 0.08em; opacity: 0.8; text-transform: uppercase; }
+.match-price { font-size: 1.1rem; }
+
+.empty-state { text-align: center; padding: 3rem 1rem; opacity: 0.6; }
+
+.match-banner { text-align: center; margin-bottom: 2rem; }
+.match-banner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin: 0 0 0.25rem;
+}
+.match-banner .venue { opacity: 0.65; font-size: 0.9rem; }
+
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  flex-wrap: wrap;
+}
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.tier-section {
+  background: var(--night-soft);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-top: 4px solid var(--tier-color, var(--pitch));
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.tier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tier-header h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
+.tier-price { font-family: var(--font-mono); color: var(--amber); font-weight: 700; }
+.tier-availability { font-size: 0.8rem; opacity: 0.6; }
+
+.seat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seat {
+  width: 30px;
+  height: 26px;
+  border-radius: 5px 5px 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  border: none;
+  background: var(--pitch);
+  color: var(--night);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.seat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(31,122,77,0.5);
+}
+.seat.booked {
+  background: var(--boundary-red);
+  color: var(--floodlight);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.seat.booked:hover { transform: none; box-shadow: none; }
+
+.full-ticket {
+  max-width: 520px;
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  background: var(--seam-cream);
+  color: var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+}
+.full-ticket .ticket-body { padding: 1.75rem; }
+.full-ticket .ticket-eyebrow { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+.full-ticket h1 { font-family: var(--font-display); font-size: 1.5rem; margin: 0.25rem 0 1rem; }
+.ticket-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.4rem 0; border-bottom: 1px dashed rgba(0,0,0,0.15); }
+.ticket-row span:last-child { font-family: var(--font-mono); font-weight: 600; }
+.ticket-code { margin-top: 1rem; font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.05em; color: var(--pitch-dark); font-weight: 700; }
+
+.ticket-qr {
+  background: var(--pitch);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px dashed rgba(255,255,255,0.4);
+  padding: 1rem;
+  position: relative;
+}
+.ticket-qr::before, .ticket-qr::after {
+  content: "";
+  position: absolute;
+  width: 22px; height: 22px;
+  background: var(--night);
+  border-radius: 50%;
+  left: -11px;
+}
+.ticket-qr::before { top: -11px; }
+.ticket-qr::after { bottom: -11px; }
+.ticket-qr img { width: 110px; height: 110px; background: white; padding: 6px; border-radius: 6px; }
+.ticket-qr span { color: var(--floodlight); font-size: 0.65rem; margin-top: 0.5rem; opacity: 0.85; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: var(--night-soft);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border-top: 3px solid var(--pitch);
+}
+.stat-card .stat-value { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700; color: var(--amber); }
+.stat-card .stat-label { font-size: 0.75rem; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.05em; }
+
+table.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+table.bookings-table th, table.bookings-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid rgba(245,247,250,0.08);
+}
+table.bookings-table th { opacity: 0.6; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.bookings-table td.mono { font-family: var(--font-mono); }
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floodlightPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Respect users who've turned off animations system-wide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hero */
+.hero h1, .hero p { animation: fadeInUp 0.6s ease both; }
+.hero p { animation-delay: 0.1s; }
+.hero::before { animation: floodlightPulse 6s ease-in-out infinite; }
+.hero::after { animation: floodlightPulse 7s ease-in-out infinite 1s; }
+
+/* Match cards — staggered entrance */
+.ticket-stub-link {
+  display: block;
+  opacity: 0;
+  animation: fadeInUp 0.5s ease both;
+}
+.match-grid .ticket-stub-link:nth-child(1) { animation-delay: 0.05s; }
+.match-grid .ticket-stub-link:nth-child(2) { animation-delay: 0.15s; }
+.match-grid .ticket-stub-link:nth-child(3) { animation-delay: 0.25s; }
+.match-grid .ticket-stub-link:nth-child(4) { animation-delay: 0.35s; }
+.match-grid .ticket-stub-link:nth-child(5) { animation-delay: 0.45s; }
+
+/* Seat map tiers — staggered entrance */
+.tier-section { opacity: 0; animation: fadeInUp 0.5s ease both; }
+.tier-section:nth-of-type(1) { animation-delay: 0.1s; }
+.tier-section:nth-of-type(2) { animation-delay: 0.25s; }
+.tier-section:nth-of-type(3) { animation-delay: 0.4s; }
+
+/* Booking form + ticket — pop in */
+.booking-card { animation: popIn 0.4s ease both; }
+.full-ticket { animation: popIn 0.5s ease both; }
+.ticket-qr img { opacity: 0; animation: fadeInUp 0.6s ease both; animation-delay: 0.3s; }
+
+/* Admin dashboard */
+.stat-card { opacity: 0; animation: fadeInUp 0.5s ease both; }
+.stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stat-card:nth-child(2) { animation-delay: 0.15s; }
+.stat-card:nth-child(3) { animation-delay: 0.25s; }
+.bookings-table { opacity: 0; animation: fadeInUp 0.5s ease both; animation-delay: 0.3s; }

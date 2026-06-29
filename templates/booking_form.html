@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Confirm your seat{% endblock %}
+{% block content %}
+
+<div class="booking-card">
+  <h1>Confirm your seat</h1>
+  <div class="booking-summary">
+    <span>{{ match.team_home }} vs {{ match.team_away }}</span>
+    <span>Seat {{ seat.seat_number }}</span>
+  </div>
+  <div class="booking-summary">
+    <span>{{ seat.tier }} Stand</span>
+    <span>Rs {{ price }}</span>
+  </div>
+  <form method="POST">
+    <div class="field">
+      <label for="fan_name">Full name</label>
+      <input type="text" id="fan_name" name="fan_name" required>
+    </div>
+    <div class="field">
+      <label for="fan_email">Email</label>
+      <input type="email" id="fan_email" name="fan_email" required>
+    </div>
+    <button class="btn-primary" type="submit">Lock in this seat — Rs {{ price }}</button>
+  </form>
+</div>
+
+{% endblock %}

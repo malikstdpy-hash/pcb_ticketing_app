@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}PCB Match Tickets{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <h1>Live Stadium. Live Seats.</h1>
+  <p>Pick a Pakistan match, watch the seat map fill up in real time, and walk in with a ticket only you hold.</p>
+</section>
+
+<div class="match-grid">
+  {% for match in matches %}
+  <a class="ticket-stub-link" href="{{ url_for('seat_map', match_id=match.id) }}">
+    <div class="ticket-stub">
+      <div class="stub-main">
+        <p class="match-teams">{{ match.team_home }} vs {{ match.team_away }}</p>
+        <p class="match-meta">{{ match.venue }}</p>
+        <p class="match-meta">{{ match.match_date }}</p>
+      </div>
+      <div class="stub-tear">
+        <span class="match-price-label">From</span>
+        <span class="match-price">Rs {{ match.base_price }}</span>
+      </div>
+    </div>
+  </a>
+  {% else %}
+  <div class="empty-state">No matches scheduled yet. Check back soon.</div>
+  {% endfor %}
+</div>
+
+{% endblock %}
